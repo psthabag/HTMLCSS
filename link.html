@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Link Target Attribute Tutorial</title>
+</head>
+<body>
+
+    <h1>HTML <code>&lt;a&gt;</code> Target Attribute Tutorial</h1>
+    <p>The <code>target</code> attribute specifies where to open the linked document.</p>
+
+    <hr>
+
+    <!-- 1. _self -->
+    <h2>1. <code>target="_self"</code> (Default)</h2>
+    <p>Opens the document in the same window or tab as it was clicked.</p>
+    <a href="about.html" target="_self">Open Example.com in the same tab (_self)</a>
+
+    <hr>
+
+    <!-- 2. _blank -->
+    <h2>2. <code>target="_blank"</code></h2>
+    <p>Opens the document in a new window or tab.</p>
+    <a href="about.html" target="_blank">Open Example.com in a new tab (_blank)</a>
+
+    <hr>
+
+    <!-- 3. _parent and 4. _top (Demonstrated using nested iframes) -->
+    <h2>3. <code>target="_parent"</code> &amp; 4. <code>target="_top"</code></h2>
+    <p>
+        <strong>_parent:</strong> Opens the document in the parent frame.<br>
+        <strong>_top:</strong> Opens the document in the full body of the window (breaks out of all frames).
+    </p>
+    <p><em>Click the links inside the innermost box below to see the difference:</em></p>
+
+    <!-- Outer Frame (Parent Frame) -->
+    <iframe width="100%" height="260" style="border: 2px solid black;" srcdoc='
+        <!DOCTYPE html>
+        <html>
+        <body>
+            <h3>Outer Frame (Parent)</h3>
+            <p>This frame holds the inner frame below.</p>
+            
+            <!-- Inner Frame (Child Frame) -->
+            <iframe width="95%" height="150" style="border: 2px dashed gray;" srcdoc="
+                <!DOCTYPE html>
+                <html>
+                <body>
+                    <h4>Inner Frame (Child)</h4>
+                    <ul>
+                        <li>
+                            <a href=&quot;about.html&quot; target=&quot;_parent&quot;>
+                                Open in _parent (Replaces the Outer Frame only)
+                            </a>
+                        </li>
+                        <li>
+                            <a href=&quot;about.html&quot; target=&quot;_top&quot;>
+                                Open in _top (Replaces the entire browser window)
+                            </a>
+                        </li>
+                    </ul>
+                </body>
+                </html>
+            "></iframe>
+
+        </body>
+        </html>
+    '></iframe>
+
+</body>
+</html>
